@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buku Kas khusus Sherly</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+  <h2>📒 Buku Kas khusus Sherly</h2>
+
+  <!-- RECAP -->
+  <div class="recap">
+    <div class="card">
+      <p>Pemasukan</p>
+      <h3 id="totalMasuk">Rp 0</h3>
+    </div>
+    <div class="card">
+      <p>Pengeluaran</p>
+      <h3 id="totalKeluar">Rp 0</h3>
+    </div>
+    <div class="card saldo">
+      <p>Saldo</p>
+      <h3 id="saldo">Rp 0</h3>
+    </div>
+  </div>
+
+  <!-- CHART -->
+  <div class="chart-box">
+    <canvas id="chartKas"></canvas>
+  </div>
+
+  <!-- FORM -->
+  <div class="form">
+    <input type="date" id="tanggal">
+    <input type="text" id="keterangan" placeholder="Keterangan">
+    
+    <select id="jenis">
+      <option value="">Pilih Jenis</option>
+      <option value="masuk">Pemasukan</option>
+      <option value="keluar">Pengeluaran</option>
+    </select>
+
+    <input type="text" id="nominal" placeholder="Nominal">
+
+    <button id="btnSimpan" onclick="tambahData()">Simpan</button>
+
+    <button id="btnBatal" onclick="batalEdit()" style="display:none; background:gray;">
+      Batal
+    </button>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter">
+    <select id="filterType" onchange="render()">
+      <option value="semua">Semua</option>
+      <option value="minggu">Minggu ini</option>
+      <option value="bulan">Bulan ini</option>
+      <option value="tahun">Tahun ini</option>
+    </select>
+  </div>
+
+  <!-- LIST -->
+  <div class="list">
+    <h3>Riwayat Transaksi</h3>
+
+    <!-- LEGEND (FIXED) -->
+    <div class="legend">
+      <div class="legend-item keluar">
+        <span class="dot"></span>
+        Pengeluaran
+      </div>
+      <div class="legend-item masuk">
+        <span class="dot"></span>
+        Pemasukan
+      </div>
+    </div>
+
+    <!-- DATA -->
+    <div id="dataList"></div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
